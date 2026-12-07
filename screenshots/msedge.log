@@ -1,0 +1,157 @@
+PASS  3D 畫面非空白：開局主畫面  — 色階數 174
+PASS  開局：2 人都在第 0 格、輪到真人、版本 0
+PASS  版本說明列出暫行設定（終點反彈、題庫重洗、不連鎖）
+PASS  第 1 手：輪到甲擲骰  — phase=roll current=0
+PASS  第 1 手：停在 4 出題（梯底）  — {"cell":4,"kind":"ladder"}
+PASS  第 1 手：作答前瀏覽器沒有正解
+PASS  第 1 手：題目卡列出答對／答錯兩種結果
+PASS  第 1 手：作答後位置 4 → 14  — 實際 14
+PASS  畫面與 Flask 一致：第 1 手後
+PASS  快速連點送出只移動一次、答對只加 1  — pos=14 答對=1
+PASS  同題重送答案被拒（409），不重複移動  — 409 duplicate
+PASS  答後顯示參考答案與解析
+PASS  第 2 手：輪到甲擲骰  — phase=roll current=0
+PASS  第 2 手：停在 16 出題（蛇頭）  — {"cell":16,"kind":"snake"}
+PASS  第 2 手：作答前瀏覽器沒有正解
+PASS  第 2 手：題目卡列出答對／答錯兩種結果
+PASS  第 2 手：作答後位置 16 → 6  — 實際 6
+PASS  畫面與 Flask 一致：第 2 手後
+PASS  蛇頭答錯：滑到蛇尾 6，答錯數 1
+PASS  第 3 手：輪到甲擲骰  — phase=roll current=0
+PASS  第 3 手：停在 9 出題（梯底）  — {"cell":9,"kind":"ladder"}
+PASS  第 3 手：作答前瀏覽器沒有正解
+PASS  第 3 手：題目卡列出答對／答錯兩種結果
+PASS  第 3 手：作答後位置 9 → 9  — 實際 9
+PASS  畫面與 Flask 一致：第 3 手後
+PASS  梯底答錯（放棄）：留在 9，不上升
+PASS  第 4 手：輪到甲擲骰  — phase=roll current=0
+PASS  第 4 手：落在 15（普通格）不出題  — pos=15
+PASS  第 4 手：位置 9 → 15  — 實際 15
+PASS  畫面與 Flask 一致：第 4 手後
+PASS  3D 畫面非空白：俯視  — 色階數 179
+PASS  第 5 手：輪到甲擲骰  — phase=roll current=0
+PASS  第 5 手：停在 16 出題（蛇頭）  — {"cell":16,"kind":"snake"}
+PASS  第 5 手：作答前瀏覽器沒有正解
+PASS  第 5 手：題目卡列出答對／答錯兩種結果
+PASS  第 5 手：作答後位置 16 → 16  — 實際 16
+PASS  畫面與 Flask 一致：第 5 手後
+PASS  蛇頭答對：不下滑，留在 16
+PASS  第 6 手：輪到甲擲骰  — phase=roll current=0
+PASS  第 6 手：停在 21 出題（梯底）  — {"cell":21,"kind":"ladder"}
+PASS  第 6 手：作答前瀏覽器沒有正解
+PASS  第 6 手：題目卡列出答對／答錯兩種結果
+PASS  第 6 手：作答後位置 21 → 42  — 實際 42
+PASS  畫面與 Flask 一致：第 6 手後
+PASS  電腦梯底答錯（固定結果）留在 4 → 之後正常輪替  — cpu pos=8
+PASS  第 7 手：輪到甲擲骰  — phase=roll current=0
+PASS  第 7 手：落在 48（普通格）不出題  — pos=48
+PASS  第 7 手：位置 42 → 48  — 實際 48
+PASS  畫面與 Flask 一致：第 7 手後
+PASS  第 8 手：輪到甲擲骰  — phase=roll current=0
+PASS  第 8 手：停在 51 出題（梯底）  — {"cell":51,"kind":"ladder"}
+PASS  第 8 手：作答前瀏覽器沒有正解
+PASS  第 8 手：題目卡列出答對／答錯兩種結果
+PASS  第 8 手：作答後位置 51 → 67  — 實際 67
+PASS  畫面與 Flask 一致：第 8 手後
+PASS  第 9 手：輪到甲擲骰  — phase=roll current=0
+PASS  第 9 手：停在 71 出題（梯底）  — {"cell":71,"kind":"ladder"}
+PASS  第 9 手：作答前瀏覽器沒有正解
+PASS  第 9 手：題目卡列出答對／答錯兩種結果
+PASS  第 9 手：作答後位置 71 → 91  — 實際 91
+PASS  畫面與 Flask 一致：第 9 手後
+PASS  第 10 手：輪到甲擲骰  — phase=roll current=0
+PASS  第 10 手：落在 97（普通格）不出題  — pos=97
+PASS  第 10 手：位置 91 → 97  — 實際 97
+PASS  畫面與 Flask 一致：第 10 手後
+PASS  第 11 手：輪到甲擲骰  — phase=roll current=0
+PASS  第 11 手：落在 97（普通格）不出題  — pos=97
+PASS  第 11 手：位置 97 → 97  — 實際 97
+PASS  畫面與 Flask 一致：第 11 手後
+PASS  第 12 手：輪到甲擲骰  — phase=roll current=0
+PASS  第 12 手：落在 100（終點）不出題  — pos=100
+PASS  第 12 手：位置 97 → 100  — 實際 100
+PASS  畫面與 Flask 一致：第 12 手後
+PASS  結算：甲剛好抵達 100 獲勝
+PASS  結算畫面顯示名次與答對數
+PASS  3D 畫面非空白：結算  — 色階數 172
+PASS  重開後回到初始狀態
+PASS  畫面與 Flask 一致：重開後
+PASS  桌面無主控台錯誤
+PASS  3D 畫面非空白：窄視窗主畫面  — 色階數 149
+PASS  窄視窗無水平捲動
+PASS  窄視窗擲骰按鈕可用
+PASS  第 1 手：輪到甲擲骰  — phase=roll current=0
+PASS  第 1 手：停在 4 出題（梯底）  — {"cell":4,"kind":"ladder"}
+PASS  第 1 手：作答前瀏覽器沒有正解
+PASS  第 1 手：題目卡列出答對／答錯兩種結果
+PASS  第 1 手：作答後位置 4 → 14  — 實際 14
+PASS  畫面與 Flask 一致：第 1 手後
+PASS  快速連點送出只移動一次、答對只加 1  — pos=14 答對=1
+PASS  同題重送答案被拒（409），不重複移動  — 409 duplicate
+PASS  答後顯示參考答案與解析
+PASS  第 2 手：輪到甲擲骰  — phase=roll current=0
+PASS  第 2 手：停在 16 出題（蛇頭）  — {"cell":16,"kind":"snake"}
+PASS  第 2 手：作答前瀏覽器沒有正解
+PASS  第 2 手：題目卡列出答對／答錯兩種結果
+PASS  第 2 手：作答後位置 16 → 6  — 實際 6
+PASS  畫面與 Flask 一致：第 2 手後
+PASS  蛇頭答錯：滑到蛇尾 6，答錯數 1
+PASS  第 3 手：輪到甲擲骰  — phase=roll current=0
+PASS  第 3 手：停在 9 出題（梯底）  — {"cell":9,"kind":"ladder"}
+PASS  第 3 手：作答前瀏覽器沒有正解
+PASS  第 3 手：題目卡列出答對／答錯兩種結果
+PASS  第 3 手：作答後位置 9 → 9  — 實際 9
+PASS  畫面與 Flask 一致：第 3 手後
+PASS  梯底答錯（放棄）：留在 9，不上升
+PASS  第 4 手：輪到甲擲骰  — phase=roll current=0
+PASS  第 4 手：落在 15（普通格）不出題  — pos=15
+PASS  第 4 手：位置 9 → 15  — 實際 15
+PASS  畫面與 Flask 一致：第 4 手後
+PASS  第 5 手：輪到甲擲骰  — phase=roll current=0
+PASS  第 5 手：停在 16 出題（蛇頭）  — {"cell":16,"kind":"snake"}
+PASS  第 5 手：作答前瀏覽器沒有正解
+PASS  第 5 手：題目卡列出答對／答錯兩種結果
+PASS  第 5 手：作答後位置 16 → 16  — 實際 16
+PASS  畫面與 Flask 一致：第 5 手後
+PASS  蛇頭答對：不下滑，留在 16
+PASS  第 6 手：輪到甲擲骰  — phase=roll current=0
+PASS  第 6 手：停在 21 出題（梯底）  — {"cell":21,"kind":"ladder"}
+PASS  第 6 手：作答前瀏覽器沒有正解
+PASS  第 6 手：題目卡列出答對／答錯兩種結果
+PASS  第 6 手：作答後位置 21 → 42  — 實際 42
+PASS  畫面與 Flask 一致：第 6 手後
+PASS  電腦梯底答錯（固定結果）留在 4 → 之後正常輪替  — cpu pos=8
+PASS  第 7 手：輪到甲擲骰  — phase=roll current=0
+PASS  第 7 手：落在 48（普通格）不出題  — pos=48
+PASS  第 7 手：位置 42 → 48  — 實際 48
+PASS  畫面與 Flask 一致：第 7 手後
+PASS  第 8 手：輪到甲擲骰  — phase=roll current=0
+PASS  第 8 手：停在 51 出題（梯底）  — {"cell":51,"kind":"ladder"}
+PASS  第 8 手：作答前瀏覽器沒有正解
+PASS  第 8 手：題目卡列出答對／答錯兩種結果
+PASS  第 8 手：作答後位置 51 → 67  — 實際 67
+PASS  畫面與 Flask 一致：第 8 手後
+PASS  第 9 手：輪到甲擲骰  — phase=roll current=0
+PASS  第 9 手：停在 71 出題（梯底）  — {"cell":71,"kind":"ladder"}
+PASS  第 9 手：作答前瀏覽器沒有正解
+PASS  第 9 手：題目卡列出答對／答錯兩種結果
+PASS  第 9 手：作答後位置 71 → 91  — 實際 91
+PASS  畫面與 Flask 一致：第 9 手後
+PASS  第 10 手：輪到甲擲骰  — phase=roll current=0
+PASS  第 10 手：落在 97（普通格）不出題  — pos=97
+PASS  第 10 手：位置 91 → 97  — 實際 97
+PASS  畫面與 Flask 一致：第 10 手後
+PASS  第 11 手：輪到甲擲骰  — phase=roll current=0
+PASS  第 11 手：落在 97（普通格）不出題  — pos=97
+PASS  第 11 手：位置 97 → 97  — 實際 97
+PASS  畫面與 Flask 一致：第 11 手後
+PASS  第 12 手：輪到甲擲骰  — phase=roll current=0
+PASS  第 12 手：落在 100（終點）不出題  — pos=100
+PASS  第 12 手：位置 97 → 100  — 實際 100
+PASS  畫面與 Flask 一致：第 12 手後
+PASS  窄視窗完成一局到結算
+PASS  窄視窗結算「再玩一局」可見可按
+PASS  窄視窗重開回到初始
+PASS  窄視窗無主控台錯誤
+
+msedge: 155/155 通過

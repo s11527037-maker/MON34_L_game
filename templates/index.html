@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>問答蛇梯 3D｜MON34 L 組</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script type="importmap">{"imports": {"three": "{{ url_for('static', filename='vendor/three.module.min.js') }}"}}</script>
+</head>
+<body>
+<div id="app">
+  <section id="stage" aria-label="3D 蛇梯棋盤">
+    <canvas id="gl" tabindex="0" aria-label="3D 書房蛇梯棋盤：10×10 共 100 格，10 條青瓷蛇、8 座折木梯，右側答題亭"></canvas>
+    <div id="overlay" aria-hidden="true"></div>
+    <div id="topbar">
+      <span id="phase" class="chip" role="status" aria-live="polite">載入中…</span>
+      <span id="roundchip" class="chip alt"></span>
+    </div>
+    <div id="camctl" role="toolbar" aria-label="鏡頭">
+      <button data-view="full" class="on" title="全景（Z）">全景</button>
+      <button data-view="play" title="跟隨行動者（X）">跟隨</button>
+      <button data-view="top" title="俯視（C）">俯視</button>
+      <label class="tog" title="自動運鏡（A）"><input type="checkbox" id="autocam" checked> 自動運鏡</label>
+    </div>
+    <button id="skip" hidden title="跳過動畫（S / Esc）">跳過動畫 ⏭</button>
+    <div id="introskip" hidden>點一下或按任意鍵跳過開場</div>
+    <div id="toast" role="alert" hidden></div>
+  </section>
+
+  <section id="qcard" hidden aria-labelledby="q-kind">
+    <div class="qhead">
+      <span id="q-kind" class="qkind">蛇頭題</span>
+      <span id="q-topic" class="tag"></span>
+      <span id="q-diff" class="tag dim"></span>
+      <span id="q-who" class="who"></span>
+    </div>
+    <p id="q-text"></p>
+    <ul class="qout">
+      <li class="ok" id="q-ok"></li>
+      <li class="ng" id="q-ng"></li>
+    </ul>
+    <form id="q-form" autocomplete="off">
+      <input id="q-input" maxlength="40" placeholder="輸入答案（同義詞、英文大小寫都可）" aria-label="作答欄">
+      <button type="submit" id="q-submit" class="primary">送出答案</button>
+      <button type="button" id="q-giveup" title="空白作答，視同答錯">不會（算答錯）</button>
+    </form>
+    <p id="q-cpu" class="hint" hidden>電腦作答中…</p>
+    <div id="q-result" hidden></div>
+  </section>
+
+  <aside id="panel">
+    <header>
+      <h1>問答蛇梯 <small>3D｜MON34 L 組</small></h1>
+      <p class="sub">擲骰走棋，只有停在<b class="snake">蛇頭（紅？）</b>或<b class="ladder">梯底（綠？）</b>才抽題；剛好走到第 100 格獲勝。</p>
+      <p class="warn">規則依第二週 main.py，部分為暫行設定 <button id="btn-notes" class="link">版本說明</button></p>
+    </header>
+
+    <section class="card" aria-labelledby="h-turn">
+      <h2 id="h-turn">目前回合</h2>
+      <div id="turnline" aria-live="polite"></div>
+      <div class="actrow">
+        <button id="btn-roll" class="primary" disabled>🎲 擲骰（空白鍵）</button>
+        <div id="dieface" aria-label="上一次骰點">–</div>
+      </div>
+      <p id="nextstep" class="hint"></p>
+      <p id="lastres" class="res" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="h-players">
+      <h2 id="h-players">玩家</h2>
+      <ul id="players"></ul>
+      <p id="deckline" class="hint"></p>
+    </section>
+
+    <section class="card" aria-labelledby="h-legend">
+      <h2 id="h-legend">蛇與梯</h2>
+      <ul id="legend"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="h-log">
+      <h2 id="h-log">紀錄</h2>
+      <ol id="log"></ol>
+    </section>
+
+    <section class="card opts">
+      <label><input type="checkbox" id="opt-low"> 低效能模式</label>
+      <label>動畫速度 <select id="opt-speed"><option value="0.75">慢</option><option value="1" selected>標準</option><option value="1.6">快</option><option value="2.5">極快</option></select></label>
+      <div class="btns">
+        <button id="btn-rules">規則</button>
+        <button id="btn-restart">重開本局</button>
+        <button id="btn-setup">新局設定</button>
+      </div>
+      <p class="keys">鍵盤：空白鍵擲骰｜Enter 送出答案｜S 跳過｜Z 全景｜X 跟隨｜C 俯視｜A 自動運鏡</p>
+    </section>
+  </aside>
+</div>
+
+<dialog id="setup" aria-labelledby="setup-title">
+  <form method="dialog" id="setup-form">
+    <h2 id="setup-title">問答蛇梯｜開局設定</h2>
+    <p>原作 2～4 人輪流擲骰。可把席位設為電腦（答對率可調），一個人也能玩完一局；至少 1 位真人。</p>
+    <label>人數 <select id="pcount"><option>2</option><option>3</option><option>4</option></select></label>
+    <div id="seats"></div>
+    {% if test_mode %}<fieldset class="test"><legend>測試模式</legend>
+      <label>骰序 <input id="testdice" placeholder="例：4,1,6"></label>
+      <label>題序 <input id="testdeck" placeholder="例：Q01,Q02"></label>
+      <label>電腦對錯 <input id="testcpu" placeholder="例：1,0"></label>
+    </fieldset>{% endif %}
+    <div class="btns"><button id="btn-start" class="primary" value="start">開始遊戲</button></div>
+  </form>
+</dialog>
+
+<dialog id="notes" aria-labelledby="notes-title">
+  <h2 id="notes-title">版本說明</h2>
+  <p class="warn big">規則以第二週程式 main.py（第二週程式碼 7z）為準，對照第一週 main.py、學習單與期中報告。下表是來源差異與本版暫行設定，正式玩法請組員確認。</p>
+  <div class="tablewrap"><table><thead><tr><th>項目</th><th>來源寫法</th><th>本版採用</th></tr></thead><tbody id="notes-body"></tbody></table></div>
+  <div class="btns"><button class="primary" data-close>關閉</button></div>
+</dialog>
+
+<dialog id="rules" aria-labelledby="rules-title">
+  <h2 id="rules-title">規則</h2>
+  <ol>
+    <li>2～4 人，都從第 0 格（起點外）出發，依座位順序輪流擲一顆六面骰前進。</li>
+    <li>停在普通格：不出題，換下一位。</li>
+    <li>停在<b class="snake">蛇頭（紅？）</b>：抽一張題目紙條。<b>答對</b>擊退蛇、留在原格；<b>答錯</b>滑到蛇尾。</li>
+    <li>停在<b class="ladder">梯底（綠？）</b>：抽一張題目紙條。<b>答對</b>爬到梯頂；<b>答錯</b>留在原格。</li>
+    <li>作答忽略前後空白與英文大小寫，寫出任一同義詞都算對（例：點字／盲文）。</li>
+    <li>每回合最多一題，蛇尾、梯頂不再連鎖。題目抽完會整副重洗。</li>
+    <li>必須<b>剛好</b>走到第 100 格才獲勝；點數超過就往回反彈（反彈後停在蛇頭或梯底也要答題）。</li>
+    <li>最先剛好抵達 100 的人獲勝，遊戲立即結束。</li>
+  </ol>
+  <div class="btns"><button class="primary" data-close>知道了</button></div>
+</dialog>
+
+<dialog id="end" aria-labelledby="end-title">
+  <h2 id="end-title">結算</h2>
+  <p id="end-sub"></p>
+  <ol id="ranking"></ol>
+  <div class="btns"><button id="btn-again" class="primary">再玩一局</button><button id="btn-end-setup">新局設定</button><button data-close>看棋盤</button></div>
+</dialog>
+
+<script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
